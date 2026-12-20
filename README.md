@@ -2,6 +2,9 @@
 
 A gamified, AI-assisted learning platform (the "SciOS" workspace). Built on Next.js 16 App Router with a shared layout shell — sidebar, top bar, command palette, and bottom dock — wired to authenticated API routes.
 
+**No public deployment.** Neuron needs MongoDB, Redis and its own environment variables, so there is no demo link: clone it and run it locally (below).
+
+
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript (strict)
@@ -60,7 +63,7 @@ The authenticated shell is defined in `app/(platform)/layout.tsx`, which resolve
 
 ## Deployment
 
-Deployed on Vercel, which builds the `rd/ui-02/layout-foundation` branch. Vercel runs `pnpm install --frozen-lockfile`, so the lockfile must stay in sync with `package.json`.
+Vercel builds this project from `main` with `pnpm install --frozen-lockfile`, so the lockfile must stay in sync with `package.json`. The environment variables it needs are `MONGODB_URI`, `REDIS_URL`, `OPENROUTER_API_KEY` (or `OPENAI_API_KEY`), `SENTRY_DSN` and `DASHBOARD_SECRET`; `src/config/env.ts` holds the defaults for local work.
 
 > **Lockfile note:** `package.json` declares `pnpm.overrides` (react/react-dom pinned to 19.1.0). The `pnpm-lock.yaml` `overrides` block must match, or the frozen install fails with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`. Regenerate with `pnpm install --lockfile-only` if the overrides change.
 
