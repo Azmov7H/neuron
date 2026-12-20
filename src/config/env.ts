@@ -3,12 +3,14 @@
  * Centralized environment variable management with validation
  */
 
+const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build';
 const getEnv = (key: string, defaultValue?: string): string => {
   const value = process.env[key];
   if (value && value.trim() !== '') {
     return value;
   }
 
+    if (isBuildPhase) return `__build_placeholder__${key}`;
   if (defaultValue !== undefined) {
     return defaultValue;
   }
